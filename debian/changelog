@@ -1,0 +1,13 @@
+mesonfmt (1.0.1) testing; urgency=medium
+
+  * Switch CLI tools to getopt_long.
+  * Add mesonunion utility to merge Meson scripts.
+  * Refresh README/docs and Debian metadata for current toolset.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Thu, 23 Apr 2026 13:00:00 +0000
+
+mesonfmt (1.0.0) testing; urgency=medium
+
+  * Initial release
+ 
+ -- Lenik (谢继雷) <lenik@bodz.net>  Wed, 04 Mar 2026 00:00:00 +0000

@@ -1,0 +1,35 @@
+.TH mesondump 1 "@PROJECT_YEAR@" "@PROJECT_VERSION@" "User Commands"
+.SH NAME
+mesondump \- dump Meson AST
+.SH SYNOPSIS
+.B mesondump
+.RI [ OPTION ]...
+.RI < meson.build > " [more files...]"
+.SH DESCRIPTION
+Parse one or more Meson build scripts and print a human-readable
+abstract syntax tree (AST).
+.SH OPTIONS
+.TP
+.BR \-v ", " \-\-verbose
+Increase logging verbosity (can be repeated).
+.TP
+.BR \-q ", " \-\-quiet
+Decrease logging verbosity.
+.TP
+.BR \-h ", " \-\-help
+Display help and exit.
+.TP
+.B \-\-version
+Output version information and exit.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Invalid arguments, parse errors, or file I/O errors.
+.SH AUTHOR
+Written by @PROJECT_AUTHOR@ <@PROJECT_EMAIL@>.
+.SH COPYRIGHT
+Copyright \(co @PROJECT_YEAR@.
+License AGPL-3.0-or-later.

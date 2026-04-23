@@ -1,0 +1,92 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-23 20:35+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/mesondump.cpp:14
+msgid "Usage: mesondump [OPTION]... <meson.build> [more files...]\n"
+msgstr ""
+
+#: src/mesondump.cpp:15
+msgid "Dump Meson AST in indented form.\n"
+msgstr ""
+
+#: src/mesondump.cpp:18 src/mesonfmt.cpp:24 src/mesonpretty.cpp:23
+#: src/mesonlint.cpp:18 src/mesonunion.cpp:19
+msgid "repeat for more verbose loggings\n"
+msgstr ""
+
+#: src/mesondump.cpp:20 src/mesonfmt.cpp:26 src/mesonpretty.cpp:25
+#: src/mesonlint.cpp:20 src/mesonunion.cpp:21
+msgid "show less logging messages\n"
+msgstr ""
+
+#: src/mesondump.cpp:22 src/mesonfmt.cpp:28 src/mesonpretty.cpp:27
+#: src/mesonlint.cpp:22 src/mesonunion.cpp:23
+msgid "display this help and exit\n"
+msgstr ""
+
+#: src/mesondump.cpp:24 src/mesonfmt.cpp:32 src/mesonpretty.cpp:29
+#: src/mesonlint.cpp:24 src/mesonunion.cpp:25
+msgid "output version information and exit\n"
+msgstr ""
+
+#: src/mesondump.cpp:26 src/mesonfmt.cpp:34 src/mesonpretty.cpp:31
+#: src/mesonlint.cpp:26 src/mesonunion.cpp:27
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr ""
+
+#: src/mesonfmt.cpp:18
+msgid "Usage: mesonfmt [OPTION]... <meson.build>\n"
+msgstr ""
+
+#: src/mesonfmt.cpp:19
+msgid "Format Meson script with normalized indentation by default.\n"
+msgstr ""
+
+#: src/mesonfmt.cpp:22 src/mesonpretty.cpp:21
+msgid "output with ANSI CSI highlighting\n"
+msgstr ""
+
+#: src/mesonfmt.cpp:30
+msgid "preserve original layout using source positions\n"
+msgstr ""
+
+#: src/mesonpretty.cpp:17
+msgid "Usage: mesonpretty [OPTION]... <meson.build>\n"
+msgstr ""
+
+#: src/mesonpretty.cpp:18
+msgid "Pretty-format Meson script with semantic-preserving reflow.\n"
+msgstr ""
+
+#: src/mesonlint.cpp:14
+msgid "Usage: mesonlint [OPTION]... <meson.build> [more files...]\n"
+msgstr ""
+
+#: src/mesonlint.cpp:15
+msgid "Lint Meson script and print warnings/errors.\n"
+msgstr ""
+
+#: src/mesonunion.cpp:15
+msgid "Usage: mesonunion [OPTION]... <meson.build> <meson.build> [...]\n"
+msgstr ""
+
+#: src/mesonunion.cpp:16
+msgid "Merge multiple Meson scripts with variable conflict renaming.\n"
+msgstr ""

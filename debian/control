@@ -1,0 +1,19 @@
+Source: mesonfmt
+Section: utils
+Priority: optional
+Maintainer: Lenik <mesonfmt@bodz.net>
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkgconf, flex, bison
+Standards-Version: 4.6.0
+Homepage: https://github.com/lenik/mesonfmt
+Rules-Requires-Root: no
+
+Package: mesonfmt
+Architecture: any
+Depends: 
+    ${shlibs:Depends}, 
+    ${misc:Depends}
+Description: Meson script parser/formatter/linter toolkit
+ mesonfmt provides a Flex/Bison parser for Meson build scripts and ships
+ reusable shared/static libraries plus CLI tools:
+ mesondump (AST dump), mesonfmt (stable format), mesonpretty (pretty format),
+ mesonunion (script merge), and mesonlint (static checks).

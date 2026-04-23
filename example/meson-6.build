@@ -1,0 +1,353 @@
+project(
+    'sos',
+    'cpp',
+    version: '1.0.0',
+    default_options: ['warning_level=0', 'cpp_std=c++17'],
+)
+
+fs = import('fs')
+
+pkgdatadir = get_option('datadir') / meson.project_name()
+
+subdir('po')
+
+# Boost libraries
+cpp = meson.get_compiler('cpp')
+
+if fs.is_dir('subprojects/bas-c')
+    subproject('bas-c')
+endif
+if fs.is_dir('subprojects/bas-cpp')
+    subproject('bas-cpp')
+endif
+if fs.is_dir('subprojects/bas-ui')
+    subproject('bas-ui')
+endif
+if fs.is_dir('subprojects/omnishell')
+    subproject('omnishell')
+endif
+if fs.is_dir('subprojects/sfsdk')
+    subproject('sfsdk')
+endif
+
+bas_c_dep = dependency('bas-c', required: true)
+bas_cpp_dep = dependency('bas-cpp', required: true)
+bas_ui_dep = dependency('bas-ui', required: true)
+omnishell_dep = dependency('omnishell', required: true)
+sf_dep = dependency('sf', required: true)
+
+bas_c_static_dep = dependency('bas-c-static', required: true, static: true)
+bas_cpp_static_dep = dependency('bas-cpp-static', required: true, static: true)
+bas_ui_static_dep = dependency('bas-ui-static', required: true, static: true)
+omnishell_static_dep = dependency('omnishell-static', required: true, static: true)
+sf_static_dep = dependency('sf-static', required: true, static: true)
+
+if fs.is_dir('subprojects/date_tz')
+    date_dep = subproject('date_tz').get_variable('date_dep')
+else
+    date_dep = dependency('date-tz', required: true)
+endif
+
+#wxWidgets
+wx_sub = subproject('wx_logic')
+wx_dep = wx_sub.get_variable('wx_dep')
+wx_ver = wx_sub.get_variable('wx_ver')
+
+# boost libraries
+if fs.is_dir('subprojects/boost')
+    boost_sub = subproject('boost')
+    boost_json_dep = boost_sub.get_variable('boost_json_dep')
+    boost_dep = boost_json_dep
+else
+    boost_dep = dependency(
+        'boost', #
+        modules: ['json'],
+        required: true,
+    )
+endif
+
+# Disable all warnings (wx 3.0 and deps are noisy)
+cpp_nowarn = cpp.get_supported_arguments(['-w', '/w'])
+cpp_nowarn = cpp_nowarn
+
+locale_dev_flag = '-DSOS_LOCALEDIR="' + meson.current_build_dir() / 'po' + '"'
+cpp_args = cpp_nowarn + ['-DLOGGER_NAME=sos', '-DASSETS_NAME=omni', locale_dev_flag]
+cpp_pch = 'src/wx_pch.h'
+cpp_sources = files(
+    'src/i18n/SosI18n.cpp',
+    'src/io/SeczureInputStream.cpp',
+    'src/io/SeczureOutputStream.cpp',
+    # OmniShell-based modules
+    'src/mod/About/AboutApp.cpp',
+    'src/mod/About/AboutBody.cpp',
+    'src/mod/PasswordManager/LoginDialog.cpp',
+    'src/mod/PasswordManager/PasswordDbEditor.cpp',
+    'src/mod/PasswordManager/PasswordManager.cpp',
+    'src/mod/PasswordManager/PasswordManagerApp.cpp',
+    'src/mod/PasswordManager/PasswordManagerBody.cpp',
+    'src/mod/Shortcuts/ShortcutsApp.cpp',
+    'src/mod/Shortcuts/ShortcutsBody.cpp',
+    'src/mod/StorageAnalyzer/StorageAnalyzerApp.cpp',
+    'src/mod/StorageAnalyzer/StorageAnalyzerBody.cpp',
+    'src/mod/UserSettings/UserSettings.cpp',
+    'src/mod/UserSettings/UserSettingsApp.cpp',
+    'src/mod/UserSettings/UserSettingsBody.cpp',
+    'src/mod/VolumeSecurity/VolumeSecurityApp.cpp',
+    'src/mod/VolumeSecurity/VolumeSecurityBody.cpp',
+    'src/mod/VolumeSettings/UserManager.cpp',
+    'src/mod/VolumeSettings/VolumeSettingsApp.cpp',
+    'src/mod/VolumeSettings/VolumeSettingsBody.cpp',
+    'src/security/ACE.cpp',
+    'src/security/ACL.cpp',
+    'src/security/Auth.cpp',
+    'src/security/SecurityHelper.cpp',
+    'src/security/User.cpp',
+    'src/security/UserDb.cpp',
+    # NOTE: legacy wx-based explorer/viewer stack is being replaced by OmniShell modules.
+    # Keep dialogs and non-view helpers, but exclude old view/editor wiring which depends
+    # on removed bas-ui APIs.
+    'src/ui/HostConfigManager.cpp',
+    'src/ui/SystemSettings.cpp',
+    'src/ui/dialog/ExportDialog.cpp',
+    'src/ui/dialog/ImportDialog.cpp',
+    'src/ui/dialog/LoginDialog.cpp',
+    'src/ui/dialog/PreferencesDialog.cpp',
+    'src/ui/dialog/StorageAnalysisDialog.cpp',
+    #  'src/ui/view/WebFileNavigator.cpp',  # requires wx webview (gtk3)
+    #   'src/ui/view/AudioPlayer.cpp',
+    #   'src/ui/view/BasePlayer.cpp',
+    #   'src/ui/view/BaseWebview.cpp',
+    #   'src/ui/view/Doc2WebView.cpp',
+    #   'src/ui/view/HtmlView.cpp',
+    #   'src/ui/view/ImageView.cpp',
+    #   'src/ui/view/MarkdownView.cpp',
+    #   'src/ui/view/PDF2WebView.cpp',
+    #   'src/ui/view/RTFView.cpp',
+    #   'src/ui/view/TabularView.cpp',
+    #   'src/ui/view/VideoPlayer.cpp',
+    #   'src/ui/view/XMLView.cpp',
+    'src/volume/AccessControlledVolume.cpp',
+    'src/volume/FileTransfer.cpp',
+    'src/volume/SeczureVolume.cpp',
+)
+
+# Assets will be zipped and linked as a section in the executable
+all_sources = cpp_sources
+
+# Build assets.zip every time (no file dependency)
+assets_dir = meson.current_source_dir() / 'assets'
+build_dir = meson.current_build_dir()
+assets_zip = custom_target(
+    'assets_zip',
+    output: 'assets.zip',
+    input: [],
+    command: [
+        'sh',
+        '-c', 'dst=$(readlink -f "@1@"); cd "@0@" && zip -r "$dst" .'.format(assets_dir, '@OUTPUT@'),
+    ],
+    #build_always : true,
+    build_by_default: true,
+    install: false,
+)
+
+# Compile assembly file that embeds assets.zip using .incbin
+# Use configure_file to copy assets.s to build directory
+assets_s = configure_file(
+    input: 'src/assets.s',
+    output: 'assets.s',
+    copy: true,
+)
+
+# Compile the assembly file (assets.zip will be in the same directory)
+as = find_program('as', required: true)
+assets_o = custom_target(
+    'assets_o',
+    output: 'assets.o',
+    input: [assets_s, assets_zip],
+    command: [
+        'sh',
+        '-c', 'cd "$1" && "$2" -o assets.o assets.s',
+        'sh',
+        build_dir,
+        as,
+    ],
+    depends: assets_zip,
+)
+
+# Executable (optional wx media/webview only when found)
+exe_deps = [
+    bas_c_dep,
+    bas_cpp_dep,
+    bas_ui_dep,
+    boost_dep,
+    date_dep,
+    omnishell_dep,
+    sf_dep,
+    wx_dep,
+]
+
+exe_deps_static = [
+    bas_c_static_dep,
+    bas_cpp_static_dep,
+    bas_ui_static_dep,
+    boost_dep,
+    date_dep,
+    omnishell_static_dep,
+    sf_static_dep,
+]
+
+override_options = ['b_lundef=false'] # Allows undefined symbols at link time
+
+# When using bundled Boost.JSON, add vendored Boost.Core (syncs with main tree)
+# Subdirs of src added so includes like "Volume.hpp", "Auth.hpp" resolve from src/volume, src/security, etc.
+exe_inc = [
+    include_directories('src'),
+]
+lib_sos = library(
+    'sos',
+    all_sources,
+    assets_o,
+    'src/module.cpp',
+    dependencies: exe_deps,
+    include_directories: exe_inc,
+    cpp_args: cpp_args,
+    cpp_pch: cpp_pch,
+    override_options: override_options,
+    version: meson.project_version(),
+    soversion: meson.project_version().split('.')[0],
+    install: true,
+)
+
+lib_sos_static = static_library(
+    'sos',
+    all_sources,
+    assets_o,
+    'src/module.cpp',
+    dependencies: exe_deps_static,
+    include_directories: exe_inc,
+    cpp_args: cpp_args,
+    cpp_pch: cpp_pch,
+    override_options: override_options,
+    install: true,
+)
+
+sos_dep = declare_dependency(link_with: lib_sos, include_directories: exe_inc)
+
+sos_static_dep = declare_dependency(link_with: lib_sos_static, include_directories: exe_inc)
+
+# Unit tests generator
+# Find all *_test.cpp files and build them automatically using the 'includes' utility
+# Similar to Makefile pattern rule: %_test: %_test.cpp
+#   sources: %_test.cpp $(includes -e -c %_test.cpp)
+#   cmdline: $(CXX) $(CXXFLAGS) -o $@ $*_test.cpp `includes -c $*_test.cpp` -licuuc -licui18n
+
+# List of all test source files (manually enumerated since Meson lacks fs module)
+# This list is automatically generated from: find src -name '*_test.cpp' | sort
+all_test_files = [
+    'security/ACE_test.cpp',
+    'security/Auth_test.cpp',
+    'security/SecurityHelper_test.cpp',
+    'security/UserDb_test.cpp',
+]
+
+# Build each test using the 'includes' utility to get source dependencies
+foreach test_rel_path : all_test_files
+    test_cpp = 'src/' + test_rel_path
+
+    # Extract test name (e.g., ByteBuffer_test from src/io/ByteBuffer_test.cpp)
+    path_parts = test_rel_path.split('/')
+    test_file = path_parts[path_parts.length() - 1]
+    test_name = test_file.replace('.cpp', '')
+
+    # Use 'includes' utility to get implementation dependencies
+    # 'includes -e -c test.cpp' returns source files, one per line (not -I include paths)
+    includes_result = run_command('includes', '-e', '-c', test_cpp, check: false)
+
+    impl_deps = []
+    if includes_result.returncode() == 0
+        # Parse the output: each line is a .c/.cpp file path
+        output = includes_result.stdout()
+        lines = output.split('\n')
+        foreach line : lines
+            line = line.strip()
+            # Keep non-empty lines that are .c/.cpp files
+            if line.endswith('.cpp')
+                impl_deps += line
+            endif
+        endforeach
+    endif
+
+    # Combine test file with implementation dependencies from 'includes'
+    all_sources = [test_cpp] + impl_deps
+
+    # Create the executable (LOGGER_NAME so program.h and logger.c work in tests)
+    test_exe = executable(
+        test_name,
+        all_sources,
+        dependencies: exe_deps + [sos_dep],
+        cpp_args: cpp_nowarn + ['-DLOGGER_NAME=' + test_name, '-DASSETS_NAME=omni'],
+        cpp_pch: cpp_pch,
+        install: false,
+    )
+
+    # Register the test with meson
+    test(test_name, test_exe)
+endforeach
+
+# --- Applications in app/ (one .cpp = one program), install to bindir + manpages to mandir ---
+find_app = run_command('find', 'app', '-maxdepth', '1', '-name', '*.cpp', check: false)
+app_cpp_list = []
+if find_app.returncode() == 0
+    foreach line : find_app.stdout().strip().split('\n')
+        if line != ''
+            app_cpp_list += line
+        endif
+    endforeach
+endif
+
+foreach app_cpp : app_cpp_list
+    app_name = app_cpp.split('/')[-1].replace('.cpp', '')
+    if app_name.startswith('sos')
+        install_dir = get_option('bindir')
+    else
+        install_dir = pkgdatadir / 'app'
+    endif
+    executable(
+        app_name,
+        app_cpp,
+        dependencies: exe_deps_static + [sos_static_dep],
+        cpp_args: cpp_nowarn + ['-DLOGGER_NAME=' + app_name, '-DASSETS_NAME=omni'],
+        cpp_pch: cpp_pch,
+        install: true,
+        install_dir: install_dir,
+    )
+endforeach
+
+# Manpages: app/*.1 -> install to mandir
+find_man = run_command('find', 'app', '-maxdepth', '1', '-name', '*.1', check: false)
+if find_man.returncode() == 0
+    foreach line : find_man.stdout().strip().split('\n')
+        if line == ''
+            continue
+        endif
+        install_man(line)
+    endforeach
+endif
+
+# ---- Bash completion (install to datadir/bash-completion/completions) ----
+find_bash = run_command('find', 'app', '-maxdepth', '1', '-name', '*.bash', check: false)
+app_bash_list = []
+if find_bash.returncode() == 0
+    foreach line : find_bash.stdout().strip().split('\n')
+        if line == ''
+            continue
+        endif
+        completion_name = fs.replace_suffix(line.split('/')[-1], '')
+        install_data(
+            line,
+            rename: completion_name,
+            install_dir: get_option('datadir') / 'bash-completion' / 'completions',
+            install_mode: 'rw-r--r--',
+        )
+    endforeach
+endif
