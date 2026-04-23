@@ -1,0 +1,104 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the mesonfmt package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mesonfmt 1.0.0-2-ge09e48d-dirty\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-23 21:51+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/mesonlint.cpp:21
+msgid "Usage: mesonlint [OPTION]... <meson.build> [more files...]\n"
+msgstr ""
+
+#: src/mesonlint.cpp:22
+msgid "Lint Meson script and print warnings/errors.\n"
+msgstr ""
+
+#: src/mesonlint.cpp:25 src/mesonpretty.cpp:52 src/mesondump.cpp:25
+#: src/mesonfmt.cpp:52 src/mesonunion.cpp:29
+msgid "repeat for more verbose loggings\n"
+msgstr ""
+
+#: src/mesonlint.cpp:27 src/mesonpretty.cpp:54 src/mesondump.cpp:27
+#: src/mesonfmt.cpp:54 src/mesonunion.cpp:31
+msgid "show less logging messages\n"
+msgstr ""
+
+#: src/mesonlint.cpp:29 src/mesonpretty.cpp:56 src/mesondump.cpp:29
+#: src/mesonfmt.cpp:56 src/mesonunion.cpp:33
+msgid "display this help and exit\n"
+msgstr ""
+
+#: src/mesonlint.cpp:31 src/mesonpretty.cpp:58 src/mesondump.cpp:31
+#: src/mesonfmt.cpp:60 src/mesonunion.cpp:35
+msgid "output version information and exit\n"
+msgstr ""
+
+#: src/mesonlint.cpp:33 src/mesonpretty.cpp:60 src/mesondump.cpp:33
+#: src/mesonfmt.cpp:62 src/mesonunion.cpp:37
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr ""
+
+#: src/mesonpretty.cpp:42
+msgid "Usage: mesonpretty [OPTION]... <meson.build> [more files...]\n"
+msgstr ""
+
+#: src/mesonpretty.cpp:43
+msgid "Pretty-format Meson script with semantic-preserving reflow.\n"
+msgstr ""
+
+#: src/mesonpretty.cpp:46 src/mesonfmt.cpp:46
+msgid "output with ANSI CSI highlighting\n"
+msgstr ""
+
+#: src/mesonpretty.cpp:48 src/mesonfmt.cpp:48
+msgid "write formatted result to stdout\n"
+msgstr ""
+
+#: src/mesonpretty.cpp:50 src/mesonfmt.cpp:50
+msgid "write result to FILE (concat when multiple inputs)\n"
+msgstr ""
+
+#: src/mesondump.cpp:21
+msgid "Usage: mesondump [OPTION]... <meson.build> [more files...]\n"
+msgstr ""
+
+#: src/mesondump.cpp:22
+msgid "Dump Meson AST in indented form.\n"
+msgstr ""
+
+#: src/mesonfmt.cpp:42
+msgid "Usage: mesonfmt [OPTION]... <meson.build> [more files...]\n"
+msgstr ""
+
+#: src/mesonfmt.cpp:43
+msgid "Format Meson script with normalized indentation by default.\n"
+msgstr ""
+
+#: src/mesonfmt.cpp:58
+msgid "preserve original layout using source positions\n"
+msgstr ""
+
+#: src/mesonunion.cpp:23
+msgid "Usage: mesonunion [OPTION]... <meson.build> <meson.build> [...]\n"
+msgstr ""
+
+#: src/mesonunion.cpp:24
+msgid "Merge multiple Meson scripts with variable conflict renaming.\n"
+msgstr ""
+
+#: src/mesonunion.cpp:27
+msgid "try to preserve source comments/whitespace in merged output\n"
+msgstr ""

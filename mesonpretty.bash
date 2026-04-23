@@ -6,7 +6,7 @@ _mesonpretty()
 	_init_completion || return
 
 	if [[ $cur == -* ]]; then
-		COMPREPLY=($(compgen -W '-v -q -h --verbose --quiet --help --color --version' -- "$cur"))
+		COMPREPLY=($(compgen -W '-C -c -o -v -q -h --color --stdout --output --verbose --quiet --help --version' -- "$cur"))
 		return
 	fi
 

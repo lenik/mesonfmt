@@ -1,10 +1,10 @@
 #ifndef MESON_LINTER_HPP
 #define MESON_LINTER_HPP
 
+#include "ast.hpp"
+
 #include <string>
 #include <vector>
-
-#include "ast.hpp"
 
 namespace meson {
 

@@ -25,20 +25,22 @@ Parse input files and print AST in indented form.
 ### `mesonfmt`
 
 ```bash
-mesonfmt [OPTION]... <meson.build>
+mesonfmt [OPTION]... <meson.build> [more files...]
 ```
 
-Default mode writes pretty-formatted output (normalized indentation/spacing).
+Default mode rewrites input files in-place with pretty-formatted output
+(normalized indentation/spacing).
 Use `-p` / `--preserve` to reconstruct layout from AST/source positions.
 In preserve mode, comments are kept and placed before whitespace backfilling.
 
 ### `mesonpretty`
 
 ```bash
-mesonpretty [OPTION]... <meson.build>
+mesonpretty [OPTION]... <meson.build> [more files...]
 ```
 
 Pretty-format with indentation/whitespace reflow while keeping statement order.
+Default mode rewrites input files in-place.
 
 ### `mesonlint`
 
@@ -69,8 +71,11 @@ All tools support:
 
 Additionally:
 
-- `mesonfmt`, `mesonpretty`: `--color`
+- `mesonfmt`, `mesonpretty`: `-C, --color`
+- `mesonfmt`, `mesonpretty`: `-c, --stdout`
+- `mesonfmt`, `mesonpretty`: `-o, --output FILE` (concatenate if multiple inputs)
 - `mesonfmt`: `-p`, `--preserve`
+- `mesonunion`: `-p`, `--preserve`
 
 ### Color output
 

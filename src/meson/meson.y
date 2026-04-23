@@ -43,6 +43,8 @@ void meson_yyerror(MESON_YYLTYPE *loc, yyscan_t scanner, meson::ParseContext *ct
 %union {
     std::string *str;
     meson::Statement *stmt;
+    meson::CallArgs *callargs;
+    meson::KeywordArg *kwarg;
 }
 
 %token <str> IDENTIFIER DECIMAL_NUMBER OCTAL_NUMBER HEX_NUMBER BINARY_NUMBER STRING_LITERAL
@@ -61,7 +63,9 @@ void meson_yyerror(MESON_YYLTYPE *loc, yyscan_t scanner, meson::ParseContext *ct
 %type <str> postfix_expression primary_expression literal integer_literal decimal_literal octal_literal hex_literal
 %type <str> binary_literal string_literal boolean_literal id_expression
 %type <str> function_expression method_expression subscript_expression
-%type <str> expression_list argument_list positional_arguments keyword_arguments keyword_item
+%type <str> expression_list
+%type <callargs> argument_list positional_arguments keyword_arguments
+%type <kwarg> keyword_item
 %type <str> array_literal dictionary_literal key_value_list key_value_item
 %type <str> condition identifier_list
 %type <stmt> statement assignment_statement expression_statement selection_statement iteration_statement jump_statement
@@ -102,26 +106,26 @@ simple_statement:
 assignment_statement:
     expression ASSIGN expression {
         auto raw = *$1 + " = " + *$3;
-        $$ = meson::make_statement_from_text(raw, @1.first_line, @1.first_column, @3.last_line, @3.last_column).release();
+        $$ = meson::make_statement_from_text(ctx, raw, @1.first_line, @1.first_column, @3.last_line, @3.last_column).release();
         delete $1; delete $3;
     }
   | expression PLUS_ASSIGN expression {
         auto raw = *$1 + " += " + *$3;
-        $$ = meson::make_statement_from_text(raw, @1.first_line, @1.first_column, @3.last_line, @3.last_column).release();
+        $$ = meson::make_statement_from_text(ctx, raw, @1.first_line, @1.first_column, @3.last_line, @3.last_column).release();
         delete $1; delete $3;
     }
 ;
 
 expression_statement:
     expression {
-        $$ = meson::make_statement_from_text(*$1, @1.first_line, @1.first_column, @1.last_line, @1.last_column).release();
+        $$ = meson::make_statement_from_text(ctx, *$1, @1.first_line, @1.first_column, @1.last_line, @1.last_column).release();
         delete $1;
     }
 ;
 
 selection_statement:
     IF condition NEWLINE stmt_or_nls elif_parts else_part_opt ENDIF {
-        $$ = meson::make_statement_from_text("if " + *$2, @1.first_line, @1.first_column, @7.last_line, @7.last_column).release();
+        $$ = meson::make_statement_from_text(ctx, "if " + *$2, @1.first_line, @1.first_column, @7.last_line, @7.last_column).release();
         delete $2;
     }
 ;
@@ -139,6 +143,7 @@ else_part_opt:
 iteration_statement:
     FOREACH identifier_list COLON expression NEWLINE stmt_or_nls ENDFOREACH {
         $$ = meson::make_statement_from_text(
+            ctx,
             "foreach " + *$2 + " : " + *$4, @1.first_line, @1.first_column, @7.last_line, @7.last_column
         ).release();
         delete $2; delete $4;
@@ -147,10 +152,10 @@ iteration_statement:
 
 jump_statement:
     BREAK {
-        $$ = meson::make_statement_from_text("break", @1.first_line, @1.first_column, @1.last_line, @1.last_column).release();
+        $$ = meson::make_statement_from_text(ctx, "break", @1.first_line, @1.first_column, @1.last_line, @1.last_column).release();
     }
   | CONTINUE {
-        $$ = meson::make_statement_from_text("continue", @1.first_line, @1.first_column, @1.last_line, @1.last_column).release();
+        $$ = meson::make_statement_from_text(ctx, "continue", @1.first_line, @1.first_column, @1.last_line, @1.last_column).release();
     }
 ;
 
@@ -241,13 +246,23 @@ postfix_expression:
 
 function_expression:
     postfix_expression LPAREN RPAREN { $$ = sjoin3($1, "", sdup("()")); }
-  | postfix_expression LPAREN argument_list RPAREN { $$ = sjoin3(sjoin3($1, "(", $3), "", sdup(")")); }
+  | postfix_expression LPAREN argument_list RPAREN {
+        auto rendered = meson::render_call_args(*$3);
+        auto args_text = new std::string(rendered);
+        $$ = sjoin3(sjoin3($1, "(", args_text), "", sdup(")"));
+        meson::remember_call_args(ctx, *$$, *$3);
+        delete $3;
+    }
 ;
 
 method_expression:
     postfix_expression DOT id_expression LPAREN RPAREN { $$ = sjoin3(sjoin3($1, ".", $3), "", sdup("()")); }
   | postfix_expression DOT id_expression LPAREN argument_list RPAREN {
-        $$ = sjoin3(sjoin3(sjoin3($1, ".", $3), "(", $5), "", sdup(")"));
+        auto rendered = meson::render_call_args(*$5);
+        auto args_text = new std::string(rendered);
+        $$ = sjoin3(sjoin3(sjoin3($1, ".", $3), "(", args_text), "", sdup(")"));
+        meson::remember_call_args(ctx, *$$, *$5);
+        delete $5;
     }
 ;
 
@@ -258,23 +273,54 @@ subscript_expression:
 argument_list:
     positional_arguments { $$ = $1; }
   | keyword_arguments { $$ = $1; }
-  | positional_arguments COMMA keyword_arguments { $$ = sjoin3($1, ", ", $3); }
+  | positional_arguments COMMA keyword_arguments {
+        for (const auto &k : $3->keyword) {
+            $1->keyword.push_back(k);
+        }
+        delete $3;
+        $$ = $1;
+    }
 ;
 
 positional_arguments:
-    expression { $$ = $1; }
-  | positional_arguments COMMA expression { $$ = sjoin3($1, ", ", $3); }
+    expression {
+        auto out = new meson::CallArgs();
+        out->positional.push_back(*$1);
+        delete $1;
+        $$ = out;
+    }
+  | positional_arguments COMMA expression {
+        $1->positional.push_back(*$3);
+        delete $3;
+        $$ = $1;
+    }
   | positional_arguments COMMA { $$ = $1; }
 ;
 
 keyword_arguments:
-    keyword_item { $$ = $1; }
-  | keyword_arguments COMMA keyword_item { $$ = sjoin3($1, ", ", $3); }
+    keyword_item {
+        auto out = new meson::CallArgs();
+        out->keyword.push_back(*$1);
+        delete $1;
+        $$ = out;
+    }
+  | keyword_arguments COMMA keyword_item {
+        $1->keyword.push_back(*$3);
+        delete $3;
+        $$ = $1;
+    }
   | keyword_arguments COMMA { $$ = $1; }
 ;
 
 keyword_item:
-    id_expression COLON expression { $$ = sjoin3($1, ": ", $3); }
+    id_expression COLON expression {
+        auto kw = new meson::KeywordArg();
+        kw->key = *$1;
+        kw->value = *$3;
+        delete $1;
+        delete $3;
+        $$ = kw;
+    }
 ;
 
 expression_list:

@@ -1,13 +1,22 @@
-#include "meson/union.hpp"
-#include "meson/parser.hpp"
-#include "tool_common.hpp"
 #include "config.h"
+#include "tool_common.hpp"
 
-#include <getopt.h>
+#include "meson/parser.hpp"
+#include "meson/union.hpp"
+
 #include <cstdio>
 #include <iostream>
 #include <string>
+#include <unordered_map>
 #include <vector>
+
+#include <bas/locale/i18n.h>
+#include <bas/log/deflog.h>
+
+#include <getopt.h>
+#include <libintl.h>
+
+define_logger();
 
 enum { OPT_VERSION = 256 };
 
@@ -15,6 +24,8 @@ static void usage(FILE *out) {
     fputs(_("Usage: mesonunion [OPTION]... <meson.build> <meson.build> [...]\n"), out);
     fputs(_("Merge multiple Meson scripts with variable conflict renaming.\n"), out);
     fputs("\n", out);
+    fputs("  -p, --preserve     ", out);
+    fputs(_("try to preserve source comments/whitespace in merged output\n"), out);
     fputs("  -v, --verbose      ", out);
     fputs(_("repeat for more verbose loggings\n"), out);
     fputs("  -q, --quiet        ", out);
@@ -28,24 +39,28 @@ static void usage(FILE *out) {
 }
 
 int main(int argc, char **argv) {
+    init_i18n(LOCALEDIR);
+
+    bool preserve = false;
     static const struct option long_opts[] = {
-        {"verbose", no_argument, NULL, 'v'},
-        {"quiet", no_argument, NULL, 'q'},
-        {"help", no_argument, NULL, 'h'},
-        {"version", no_argument, NULL, OPT_VERSION},
-        {NULL, 0, NULL, 0},
+        {"preserve", no_argument, NULL, 'p'},        {"verbose", no_argument, NULL, 'v'},
+        {"quiet", no_argument, NULL, 'q'},           {"help", no_argument, NULL, 'h'},
+        {"version", no_argument, NULL, OPT_VERSION}, {NULL, 0, NULL, 0},
     };
     for (;;) {
-        int c = getopt_long(argc, argv, "vqh", long_opts, NULL);
+        int c = getopt_long(argc, argv, "vqhp", long_opts, NULL);
         if (c == -1) {
             break;
         }
         switch (c) {
+        case 'p':
+            preserve = true;
+            break;
         case 'v':
-            cli_log_more();
+            log_more();
             break;
         case 'q':
-            cli_log_less();
+            log_less();
             break;
         case 'h':
             usage(stdout);
@@ -73,9 +88,10 @@ int main(int argc, char **argv) {
     }
 
     meson::Parser parser;
-    cli_loginfo("mesonunion: merging %zu files", paths.size());
+    loginfo_fmt("mesonunion: merging %zu files", paths.size());
     std::vector<std::unique_ptr<meson::Build>> builds_owned;
-    std::vector<const meson::Build *> builds;
+    std::vector<meson::SourceBuildInput> builds;
+    std::unordered_map<std::string, std::string> source_by_path;
     for (const auto &path : paths) {
         std::string text;
         std::string error;
@@ -90,11 +106,19 @@ int main(int argc, char **argv) {
             }
             return 1;
         }
-        builds.push_back(parsed.root.get());
+        source_by_path.emplace(path, text);
+        builds.push_back(meson::SourceBuildInput{
+            .build = parsed.root.get(),
+            .path = path,
+        });
         builds_owned.push_back(std::move(parsed.root));
     }
 
     auto merged = meson::merge_builds(builds);
-    std::cout << meson::render_build(*merged);
+    if (preserve) {
+        std::cout << meson::render_build_preserve(*merged, source_by_path, builds);
+    } else {
+        std::cout << meson::render_build(*merged);
+    }
     return 0;
 }

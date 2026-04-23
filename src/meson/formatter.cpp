@@ -165,6 +165,43 @@ std::string colorize(const std::string &src) {
     return out;
 }
 
+int delimiter_delta(const std::string &line) {
+    int delta = 0;
+    bool in_string = false;
+    char quote = '\0';
+    for (std::size_t i = 0; i < line.size(); i++) {
+        const char c = line[i];
+        if (in_string) {
+            if (c == '\\' && i + 1 < line.size()) {
+                i++;
+                continue;
+            }
+            if (c == quote) {
+                in_string = false;
+            }
+            continue;
+        }
+        if (c == '\'' || c == '"') {
+            in_string = true;
+            quote = c;
+            continue;
+        }
+        if (c == '#') {
+            break;
+        }
+        if (c == '(' || c == '[' || c == '{') {
+            delta++;
+        } else if (c == ')' || c == ']' || c == '}') {
+            delta--;
+        }
+    }
+    return delta;
+}
+
+bool starts_with_closer(const std::string &trimmed) {
+    return !trimmed.empty() && (trimmed[0] == ')' || trimmed[0] == ']' || trimmed[0] == '}');
+}
+
 std::vector<std::string> split_lines(const std::string &source) {
     std::vector<std::string> lines;
     std::size_t start = 0;
@@ -399,6 +436,7 @@ std::string format_pretty(const std::string &source, bool color) {
     }
 
     int indent = 0;
+    int delimiter_depth = 0;
     std::ostringstream out;
     for (std::size_t i = 0; i < lines.size(); i++) {
         std::string t = trim(lines[i]);
@@ -406,7 +444,12 @@ std::string format_pretty(const std::string &source, bool color) {
             t.rfind("elif", 0) == 0) {
             indent = indent > 0 ? indent - 1 : 0;
         }
-        std::string formatted = std::string(indent * 4, ' ') + normalize_spaces(t);
+        int effective_delimiter_depth = delimiter_depth;
+        if (starts_with_closer(t) && effective_delimiter_depth > 0) {
+            effective_delimiter_depth--;
+        }
+        std::string formatted =
+            std::string((indent + effective_delimiter_depth) * 4, ' ') + normalize_spaces(t);
         out << (color ? colorize(formatted) : formatted);
         if (i + 1 < lines.size()) {
             out << "\n";
@@ -414,6 +457,10 @@ std::string format_pretty(const std::string &source, bool color) {
         if (t.rfind("if ", 0) == 0 || t.rfind("foreach ", 0) == 0 || t.rfind("else", 0) == 0 ||
             t.rfind("elif ", 0) == 0) {
             indent++;
+        }
+        delimiter_depth += delimiter_delta(t);
+        if (delimiter_depth < 0) {
+            delimiter_depth = 0;
         }
     }
     return out.str();

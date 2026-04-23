@@ -1,24 +1,54 @@
 #include "config.h"
-#include "meson/formatter.hpp"
-#include "meson/parser.hpp"
 #include "tool_common.hpp"
 
+#include "meson/formatter.hpp"
+#include "meson/parser.hpp"
+
 #include <cstdio>
-#include <getopt.h>
+#include <fstream>
 #include <iostream>
 #include <string>
+#include <vector>
+
+#include <bas/locale/i18n.h>
+#include <bas/log/deflog.h>
+
+#include <getopt.h>
+#include <libintl.h>
+#include <stddef.h>
+
+define_logger();
 
 enum {
-    OPT_COLOR = 256,
+    OPT_STDOUT = 256,
+    OPT_OUTPUT,
     OPT_VERSION,
 };
 
+static bool write_text_file(const std::string &path, const std::string &text, std::string *error) {
+    std::ofstream out(path, std::ios::binary | std::ios::trunc);
+    if (!out.good()) {
+        *error = "unable to write file: " + path;
+        return false;
+    }
+    out << text;
+    if (!out.good()) {
+        *error = "failed writing file: " + path;
+        return false;
+    }
+    return true;
+}
+
 static void usage(FILE *out) {
-    fputs(_("Usage: mesonpretty [OPTION]... <meson.build>\n"), out);
+    fputs(_("Usage: mesonpretty [OPTION]... <meson.build> [more files...]\n"), out);
     fputs(_("Pretty-format Meson script with semantic-preserving reflow.\n"), out);
     fputs("\n", out);
-    fputs("      --color        ", out);
+    fputs("  -C, --color        ", out);
     fputs(_("output with ANSI CSI highlighting\n"), out);
+    fputs("  -c, --stdout       ", out);
+    fputs(_("write formatted result to stdout\n"), out);
+    fputs("  -o, --output FILE  ", out);
+    fputs(_("write result to FILE (concat when multiple inputs)\n"), out);
     fputs("  -v, --verbose      ", out);
     fputs(_("repeat for more verbose loggings\n"), out);
     fputs("  -q, --quiet        ", out);
@@ -32,9 +62,15 @@ static void usage(FILE *out) {
 }
 
 int main(int argc, char **argv) {
+    init_i18n(LOCALEDIR);
+
     bool color = false;
+    bool to_stdout = false;
+    std::string output_path;
     static const struct option long_opts[] = {
-        {"color", no_argument, NULL, OPT_COLOR}, //
+        {"color", no_argument, NULL, 'C'},
+        {"stdout", no_argument, NULL, 'c'},
+        {"output", required_argument, NULL, 'o'},
         {"verbose", no_argument, NULL, 'v'},
         {"quiet", no_argument, NULL, 'q'},
         {"help", no_argument, NULL, 'h'},
@@ -43,19 +79,25 @@ int main(int argc, char **argv) {
     };
 
     for (;;) {
-        int c = getopt_long(argc, argv, "vqh", long_opts, NULL);
+        int c = getopt_long(argc, argv, "Cco:vqh", long_opts, NULL);
         if (c == -1) {
             break;
         }
         switch (c) {
-        case OPT_COLOR:
+        case 'C':
             color = true;
             break;
+        case 'c':
+            to_stdout = true;
+            break;
+        case 'o':
+            output_path = optarg;
+            break;
         case 'v':
-            cli_log_more();
+            log_more();
             break;
         case 'q':
-            cli_log_less();
+            log_less();
             break;
         case 'h':
             usage(stdout);
@@ -75,26 +117,57 @@ int main(int argc, char **argv) {
         usage(stderr);
         return 1;
     }
-    const std::string path = argv[0];
-
-    std::string text;
-    std::string error;
-    if (!read_text_file(path, &text, &error)) {
-        std::cerr << error << "\n";
+    if (to_stdout && !output_path.empty()) {
+        std::cerr << "mesonpretty: -c/--stdout and -o/--output are mutually exclusive\n";
         return 1;
+    }
+
+    std::vector<std::string> paths;
+    for (int i = 0; i < argc; i++) {
+        paths.emplace_back(argv[i]);
     }
 
     meson::Parser parser;
-    cli_loginfo("mesonpretty: parsing %s", path.c_str());
-    auto parsed = parser.parse(text);
-    if (!parsed.ok()) {
-        for (const auto &e : parsed.errors) {
-            std::cerr << path << ":" << e.line << ":" << e.column << ": " << e.message << "\n";
+    std::string collected;
+    int rc = 0;
+    for (const auto &path : paths) {
+        std::string text;
+        std::string error;
+        if (!read_text_file(path, &text, &error)) {
+            std::cerr << error << "\n";
+            rc = 1;
+            continue;
         }
-        return 1;
+
+        loginfo_fmt("mesonpretty: parsing %s", path.c_str());
+        auto parsed = parser.parse(text);
+        if (!parsed.ok()) {
+            for (const auto &e : parsed.errors) {
+                std::cerr << path << ":" << e.line << ":" << e.column << ": " << e.message << "\n";
+            }
+            rc = 1;
+            continue;
+        }
+
+        const std::string formatted = meson::format_pretty(text, color);
+        if (to_stdout || !output_path.empty()) {
+            collected += formatted;
+        } else {
+            if (!write_text_file(path, formatted, &error)) {
+                std::cerr << error << "\n";
+                rc = 1;
+            }
+        }
     }
 
-    // pretty: reflow whitespace/indentation only, keep statement ordering.
-    std::cout << meson::format_pretty(text, color);
-    return 0;
+    if (to_stdout) {
+        std::cout << collected;
+    } else if (!output_path.empty()) {
+        std::string error;
+        if (!write_text_file(output_path, collected, &error)) {
+            std::cerr << error << "\n";
+            rc = 1;
+        }
+    }
+    return rc;
 }

@@ -2,117 +2,93 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mesondump\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-23 20:35+0800\n"
+"POT-Creation-Date: 2026-04-23 21:43+0800\n"
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/mesondump.cpp:14
-msgid "Usage: mesondump [OPTION]... <meson.build> [more files...]\n"
-msgstr ""
+#: src/mesonlint.cpp:21
+msgid "Usage: mesonlint [OPTION]... <meson.build> [more files...]\n"
+msgstr "用法：mesonlint [选项]... <meson.build> [更多文件...]\n"
 
-#: src/mesondump.cpp:15
-msgid "Dump Meson AST in indented form.\n"
-msgstr ""
+#: src/mesonlint.cpp:22
+msgid "Lint Meson script and print warnings/errors.\n"
+msgstr "检查 Meson 脚本并输出警告/错误。\n"
 
-#: src/mesondump.cpp:18 src/mesonfmt.cpp:24 src/mesonpretty.cpp:23
-#: src/mesonlint.cpp:18 src/mesonunion.cpp:19
+#: src/mesonlint.cpp:25 src/mesonpretty.cpp:52 src/mesondump.cpp:25
+#: src/mesonfmt.cpp:52 src/mesonunion.cpp:29
 msgid "repeat for more verbose loggings\n"
 msgstr "重复使用以输出更多详细日志\n"
 
-#: src/mesondump.cpp:20 src/mesonfmt.cpp:26 src/mesonpretty.cpp:25
-#: src/mesonlint.cpp:20 src/mesonunion.cpp:21
+#: src/mesonlint.cpp:27 src/mesonpretty.cpp:54 src/mesondump.cpp:27
+#: src/mesonfmt.cpp:54 src/mesonunion.cpp:31
 msgid "show less logging messages\n"
 msgstr "显示更少的日志消息\n"
 
-#: src/mesondump.cpp:22 src/mesonfmt.cpp:28 src/mesonpretty.cpp:27
-#: src/mesonlint.cpp:22 src/mesonunion.cpp:23
+#: src/mesonlint.cpp:29 src/mesonpretty.cpp:56 src/mesondump.cpp:29
+#: src/mesonfmt.cpp:56 src/mesonunion.cpp:33
 msgid "display this help and exit\n"
 msgstr "显示此帮助并退出\n"
 
-#: src/mesondump.cpp:24 src/mesonfmt.cpp:32 src/mesonpretty.cpp:29
-#: src/mesonlint.cpp:24 src/mesonunion.cpp:25
+#: src/mesonlint.cpp:31 src/mesonpretty.cpp:58 src/mesondump.cpp:31
+#: src/mesonfmt.cpp:60 src/mesonunion.cpp:35
 msgid "output version information and exit\n"
 msgstr "输出版本信息并退出\n"
 
-#: src/mesondump.cpp:26 src/mesonfmt.cpp:34 src/mesonpretty.cpp:31
-#: src/mesonlint.cpp:26 src/mesonunion.cpp:27
+#: src/mesonlint.cpp:33 src/mesonpretty.cpp:60 src/mesondump.cpp:33
+#: src/mesonfmt.cpp:62 src/mesonunion.cpp:37
 #, c-format
 msgid "Report bugs to: <%s>\n"
 msgstr "报告问题到：<%s>\n"
 
-#: src/mesonfmt.cpp:18
-msgid "Usage: mesonfmt [OPTION]... <meson.build>\n"
-msgstr ""
+#: src/mesonpretty.cpp:42
+msgid "Usage: mesonpretty [OPTION]... <meson.build> [more files...]\n"
+msgstr "用法：mesonpretty [选项]... <meson.build> [更多文件...]\n"
 
-#: src/mesonfmt.cpp:19
-msgid "Format Meson script with normalized indentation by default.\n"
-msgstr ""
-
-#: src/mesonfmt.cpp:22 src/mesonpretty.cpp:21
-msgid "output with ANSI CSI highlighting\n"
-msgstr ""
-
-#: src/mesonfmt.cpp:30
-msgid "preserve original layout using source positions\n"
-msgstr ""
-
-#: src/mesonpretty.cpp:17
-msgid "Usage: mesonpretty [OPTION]... <meson.build>\n"
-msgstr ""
-
-#: src/mesonpretty.cpp:18
+#: src/mesonpretty.cpp:43
 msgid "Pretty-format Meson script with semantic-preserving reflow.\n"
-msgstr ""
+msgstr "以语义保持方式重排并美化 Meson 脚本。\n"
 
-#: src/mesonlint.cpp:14
-msgid "Usage: mesonlint [OPTION]... <meson.build> [more files...]\n"
-msgstr ""
+#: src/mesonpretty.cpp:46 src/mesonfmt.cpp:46
+msgid "output with ANSI CSI highlighting\n"
+msgstr "使用 ANSI CSI 高亮输出\n"
 
-#: src/mesonlint.cpp:15
-msgid "Lint Meson script and print warnings/errors.\n"
-msgstr ""
+#: src/mesonpretty.cpp:48 src/mesonfmt.cpp:48
+msgid "write formatted result to stdout\n"
+msgstr "将格式化结果输出到标准输出\n"
 
-#: src/mesonunion.cpp:15
+#: src/mesonpretty.cpp:50 src/mesonfmt.cpp:50
+msgid "write result to FILE (concat when multiple inputs)\n"
+msgstr "将结果写入 FILE（多输入时拼接）\n"
+
+#: src/mesondump.cpp:21
+msgid "Usage: mesondump [OPTION]... <meson.build> [more files...]\n"
+msgstr "用法：mesondump [选项]... <meson.build> [更多文件...]\n"
+
+#: src/mesondump.cpp:22
+msgid "Dump Meson AST in indented form.\n"
+msgstr "以缩进形式输出 Meson AST。\n"
+
+#: src/mesonfmt.cpp:42
+msgid "Usage: mesonfmt [OPTION]... <meson.build> [more files...]\n"
+msgstr "用法：mesonfmt [选项]... <meson.build> [更多文件...]\n"
+
+#: src/mesonfmt.cpp:43
+msgid "Format Meson script with normalized indentation by default.\n"
+msgstr "默认按规范缩进格式化 Meson 脚本。\n"
+
+#: src/mesonfmt.cpp:58
+msgid "preserve original layout using source positions\n"
+msgstr "根据源码位置保留原始排版\n"
+
+#: src/mesonunion.cpp:23
 msgid "Usage: mesonunion [OPTION]... <meson.build> <meson.build> [...]\n"
-msgstr ""
+msgstr "用法：mesonunion [选项]... <meson.build> <meson.build> [...]\n"
 
-#: src/mesonunion.cpp:16
+#: src/mesonunion.cpp:24
 msgid "Merge multiple Meson scripts with variable conflict renaming.\n"
-msgstr ""
+msgstr "合并多个 Meson 脚本，并通过重命名处理变量冲突。\n"
 
-#, c-format
-#~ msgid "%s: write error\n"
-#~ msgstr "%s: 写入错误\n"
-
-#~ msgid ""
-#~ "Usage: mesondump [OPTION]... [FILE]...\n"
-#~ "Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-#~ "read standard input.\n"
-#~ msgstr ""
-#~ "用法：mesondump [选项]... [文件]...\n"
-#~ "将文件内容连接并输出到标准输出。若未提供文件，或文件为 -，\n"
-#~ "则从标准输入读取。\n"
-
-#, c-format
-#~ msgid "Copyright (C) %d %s\n"
-#~ msgstr "版权所有 (C) %d %s\n"
-
-#~ msgid ""
-#~ "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-#~ msgstr ""
-#~ "许可证 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
-
-#~ msgid "This is free software: you are free to change and redistribute it.\n"
-#~ msgstr "这是自由软件：你可以自由修改并重新分发。\n"
-
-#~ msgid "This project opposes AI exploitation and AI hegemony.\n"
-#~ msgstr "本项目反对 AI 剥削与 AI 霸权。\n"
-
-#~ msgid ""
-#~ "This project rejects mindless MIT-style licensing and politically naive "
-#~ "BSD-style licensing.\n"
-#~ msgstr "本项目反对无脑 MIT 式许可证和政治愚蠢 BSD 式许可证。\n"
-
-#~ msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-#~ msgstr "在法律允许范围内，不提供任何担保。\n"
+#: src/mesonunion.cpp:27
+msgid "try to preserve source comments/whitespace in merged output\n"
+msgstr "在合并输出中尽量保留源注释/空白\n"

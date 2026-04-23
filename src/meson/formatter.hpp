@@ -1,9 +1,9 @@
 #ifndef MESON_FORMATTER_HPP
 #define MESON_FORMATTER_HPP
 
-#include <string>
-
 #include "ast.hpp"
+
+#include <string>
 
 namespace meson {
 

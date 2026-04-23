@@ -10,6 +10,9 @@ Parse and merge multiple Meson build scripts.
 Conflicting variable names are automatically renamed to avoid collisions.
 .SH OPTIONS
 .TP
+.BR \-p ", " \-\-preserve
+Try to preserve source formatting and comments while producing merged output.
+.TP
 .BR \-v ", " \-\-verbose
 Increase logging verbosity (can be repeated).
 .TP

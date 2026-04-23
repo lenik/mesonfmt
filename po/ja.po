@@ -2,121 +2,93 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mesondump\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-23 20:35+0800\n"
+"POT-Creation-Date: 2026-04-23 21:43+0800\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/mesondump.cpp:14
-msgid "Usage: mesondump [OPTION]... <meson.build> [more files...]\n"
-msgstr ""
+#: src/mesonlint.cpp:21
+msgid "Usage: mesonlint [OPTION]... <meson.build> [more files...]\n"
+msgstr "使い方: mesonlint [OPTION]... <meson.build> [more files...]\n"
 
-#: src/mesondump.cpp:15
-msgid "Dump Meson AST in indented form.\n"
-msgstr ""
+#: src/mesonlint.cpp:22
+msgid "Lint Meson script and print warnings/errors.\n"
+msgstr "Meson スクリプトを lint して警告/エラーを表示します。\n"
 
-#: src/mesondump.cpp:18 src/mesonfmt.cpp:24 src/mesonpretty.cpp:23
-#: src/mesonlint.cpp:18 src/mesonunion.cpp:19
+#: src/mesonlint.cpp:25 src/mesonpretty.cpp:52 src/mesondump.cpp:25
+#: src/mesonfmt.cpp:52 src/mesonunion.cpp:29
 msgid "repeat for more verbose loggings\n"
 msgstr "さらに詳細なログを出すには繰り返して指定\n"
 
-#: src/mesondump.cpp:20 src/mesonfmt.cpp:26 src/mesonpretty.cpp:25
-#: src/mesonlint.cpp:20 src/mesonunion.cpp:21
+#: src/mesonlint.cpp:27 src/mesonpretty.cpp:54 src/mesondump.cpp:27
+#: src/mesonfmt.cpp:54 src/mesonunion.cpp:31
 msgid "show less logging messages\n"
 msgstr "ログメッセージを少なく表示\n"
 
-#: src/mesondump.cpp:22 src/mesonfmt.cpp:28 src/mesonpretty.cpp:27
-#: src/mesonlint.cpp:22 src/mesonunion.cpp:23
+#: src/mesonlint.cpp:29 src/mesonpretty.cpp:56 src/mesondump.cpp:29
+#: src/mesonfmt.cpp:56 src/mesonunion.cpp:33
 msgid "display this help and exit\n"
 msgstr "このヘルプを表示して終了\n"
 
-#: src/mesondump.cpp:24 src/mesonfmt.cpp:32 src/mesonpretty.cpp:29
-#: src/mesonlint.cpp:24 src/mesonunion.cpp:25
+#: src/mesonlint.cpp:31 src/mesonpretty.cpp:58 src/mesondump.cpp:31
+#: src/mesonfmt.cpp:60 src/mesonunion.cpp:35
 msgid "output version information and exit\n"
 msgstr "バージョン情報を表示して終了\n"
 
-#: src/mesondump.cpp:26 src/mesonfmt.cpp:34 src/mesonpretty.cpp:31
-#: src/mesonlint.cpp:26 src/mesonunion.cpp:27
+#: src/mesonlint.cpp:33 src/mesonpretty.cpp:60 src/mesondump.cpp:33
+#: src/mesonfmt.cpp:62 src/mesonunion.cpp:37
 #, c-format
 msgid "Report bugs to: <%s>\n"
 msgstr "不具合報告先: <%s>\n"
 
-#: src/mesonfmt.cpp:18
-msgid "Usage: mesonfmt [OPTION]... <meson.build>\n"
-msgstr ""
+#: src/mesonpretty.cpp:42
+msgid "Usage: mesonpretty [OPTION]... <meson.build> [more files...]\n"
+msgstr "使い方: mesonpretty [OPTION]... <meson.build> [more files...]\n"
 
-#: src/mesonfmt.cpp:19
-msgid "Format Meson script with normalized indentation by default.\n"
-msgstr ""
-
-#: src/mesonfmt.cpp:22 src/mesonpretty.cpp:21
-msgid "output with ANSI CSI highlighting\n"
-msgstr ""
-
-#: src/mesonfmt.cpp:30
-msgid "preserve original layout using source positions\n"
-msgstr ""
-
-#: src/mesonpretty.cpp:17
-msgid "Usage: mesonpretty [OPTION]... <meson.build>\n"
-msgstr ""
-
-#: src/mesonpretty.cpp:18
+#: src/mesonpretty.cpp:43
 msgid "Pretty-format Meson script with semantic-preserving reflow.\n"
-msgstr ""
+msgstr "意味を保ったまま Meson スクリプトを整形します。\n"
 
-#: src/mesonlint.cpp:14
-msgid "Usage: mesonlint [OPTION]... <meson.build> [more files...]\n"
-msgstr ""
+#: src/mesonpretty.cpp:46 src/mesonfmt.cpp:46
+msgid "output with ANSI CSI highlighting\n"
+msgstr "ANSI CSI ハイライト付きで出力\n"
 
-#: src/mesonlint.cpp:15
-msgid "Lint Meson script and print warnings/errors.\n"
-msgstr ""
+#: src/mesonpretty.cpp:48 src/mesonfmt.cpp:48
+msgid "write formatted result to stdout\n"
+msgstr "整形結果を標準出力へ書き出す\n"
 
-#: src/mesonunion.cpp:15
+#: src/mesonpretty.cpp:50 src/mesonfmt.cpp:50
+msgid "write result to FILE (concat when multiple inputs)\n"
+msgstr "結果を FILE に書き込む（複数入力時は連結）\n"
+
+#: src/mesondump.cpp:21
+msgid "Usage: mesondump [OPTION]... <meson.build> [more files...]\n"
+msgstr "使い方: mesondump [OPTION]... <meson.build> [more files...]\n"
+
+#: src/mesondump.cpp:22
+msgid "Dump Meson AST in indented form.\n"
+msgstr "Meson AST をインデント形式で出力します。\n"
+
+#: src/mesonfmt.cpp:42
+msgid "Usage: mesonfmt [OPTION]... <meson.build> [more files...]\n"
+msgstr "使い方: mesonfmt [OPTION]... <meson.build> [more files...]\n"
+
+#: src/mesonfmt.cpp:43
+msgid "Format Meson script with normalized indentation by default.\n"
+msgstr "デフォルトで正規化したインデントで Meson スクリプトを整形します。\n"
+
+#: src/mesonfmt.cpp:58
+msgid "preserve original layout using source positions\n"
+msgstr "ソース位置を使って元のレイアウトを保持\n"
+
+#: src/mesonunion.cpp:23
 msgid "Usage: mesonunion [OPTION]... <meson.build> <meson.build> [...]\n"
-msgstr ""
+msgstr "使い方: mesonunion [OPTION]... <meson.build> <meson.build> [...]\n"
 
-#: src/mesonunion.cpp:16
+#: src/mesonunion.cpp:24
 msgid "Merge multiple Meson scripts with variable conflict renaming.\n"
-msgstr ""
+msgstr "変数衝突時にリネームして複数の Meson スクリプトをマージします。\n"
 
-#, c-format
-#~ msgid "%s: write error\n"
-#~ msgstr "%s: 書き込みエラー\n"
-
-#~ msgid ""
-#~ "Usage: mesondump [OPTION]... [FILE]...\n"
-#~ "Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-#~ "read standard input.\n"
-#~ msgstr ""
-#~ "使い方: mesondump [OPTION]... [FILE]...\n"
-#~ "FILE を連結して標準出力へ出力します。FILE がない場合、または FILE が - の"
-#~ "場合は、\n"
-#~ "標準入力を読み取ります。\n"
-
-#, c-format
-#~ msgid "Copyright (C) %d %s\n"
-#~ msgstr "Copyright (C) %d %s\n"
-
-#~ msgid ""
-#~ "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-#~ msgstr ""
-#~ "ライセンス AGPL-3.0-or-later: <https://www.gnu.org/licenses/"
-#~ "agpl-3.0.html>\n"
-
-#~ msgid "This is free software: you are free to change and redistribute it.\n"
-#~ msgstr "これはフリーソフトウェアです。自由に改変および再配布できます。\n"
-
-#~ msgid "This project opposes AI exploitation and AI hegemony.\n"
-#~ msgstr "このプロジェクトは AI 搾取と AI 覇権に反対します。\n"
-
-#~ msgid ""
-#~ "This project rejects mindless MIT-style licensing and politically naive "
-#~ "BSD-style licensing.\n"
-#~ msgstr ""
-#~ "このプロジェクトは無批判な MIT 型ライセンスと政治的に愚かな BSD 型ライセン"
-#~ "スに反対します。\n"
-
-#~ msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-#~ msgstr "法の許す範囲で一切の保証はありません。\n"
+#: src/mesonunion.cpp:27
+msgid "try to preserve source comments/whitespace in merged output\n"
+msgstr "マージ出力で元のコメント/空白をできるだけ保持\n"

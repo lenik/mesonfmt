@@ -3,6 +3,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -140,7 +141,49 @@ std::string join_tokens(const std::vector<std::string> &tokens) {
     return trim(out);
 }
 
+std::string render_call_args(const CallArgs &args) {
+    std::ostringstream out;
+    bool first = true;
+    for (const auto &p : args.positional) {
+        if (!first) {
+            out << ", ";
+        }
+        out << p;
+        first = false;
+    }
+    for (const auto &k : args.keyword) {
+        if (!first) {
+            out << ", ";
+        }
+        out << k.key << ": " << k.value;
+        first = false;
+    }
+    return out.str();
+}
+
+void remember_call_args(ParseContext *ctx, const std::string &expr_text, const CallArgs &args) {
+    if (ctx == nullptr) {
+        return;
+    }
+    ctx->call_args_by_expr[trim(expr_text)] = args;
+}
+
+bool consume_call_args(ParseContext *ctx, const std::string &expr_text, CallArgs *out) {
+    if (ctx == nullptr || out == nullptr) {
+        return false;
+    }
+    const std::string key = trim(expr_text);
+    const auto it = ctx->call_args_by_expr.find(key);
+    if (it == ctx->call_args_by_expr.end()) {
+        return false;
+    }
+    *out = it->second;
+    ctx->call_args_by_expr.erase(it);
+    return true;
+}
+
 std::unique_ptr<meson::Statement> make_statement_from_text(
+    ParseContext *ctx,
     const std::string &text,
     int line,
     int column,
@@ -163,9 +206,19 @@ std::unique_ptr<meson::Statement> make_statement_from_text(
     stmt->end_line = end_line < 0 ? line : end_line;
     stmt->end_column = end_column;
     stmt->raw_text = trim(text);
-    const std::string body = outer_call_body(stmt->raw_text);
-    if (!body.empty()) {
-        stmt->args = split_args(body);
+    CallArgs parsed_args;
+    if (consume_call_args(ctx, stmt->raw_text, &parsed_args)) {
+        stmt->positional_args = parsed_args.positional;
+        stmt->keyword_args = parsed_args.keyword;
+        stmt->args = stmt->positional_args;
+        for (const auto &k : stmt->keyword_args) {
+            stmt->args.push_back(k.key + ": " + k.value);
+        }
+    } else {
+        const std::string body = outer_call_body(stmt->raw_text);
+        if (!body.empty()) {
+            stmt->args = split_args(body);
+        }
     }
     return stmt;
 }

@@ -27,6 +27,11 @@ public:
     virtual void accept(Visitor &visitor) = 0;
 };
 
+struct KeywordArg {
+    std::string key;
+    std::string value;
+};
+
 class Statement : public Node {
 public:
     explicit Statement(std::string statement_name);
@@ -35,11 +40,16 @@ public:
 
     std::string name;
     std::vector<std::string> args;
+    std::vector<std::string> positional_args;
+    std::vector<KeywordArg> keyword_args;
     std::string raw_text;
     int line = 1;
     int column = 1;
     int end_line = 1;
     int end_column = 1;
+    std::string source_path;
+    bool rewritten = false;
+    std::string original_raw_text;
 };
 
 class Build : public Node {

@@ -4,12 +4,12 @@ mesonfmt \- format Meson scripts
 .SH SYNOPSIS
 .B mesonfmt
 .RI [ OPTION ]...
-.I meson.build
+.RI < meson.build > " [more files...]"
 .SH DESCRIPTION
 Parse and format a Meson build script.
 By default,
 .B mesonfmt
-outputs normalized indentation and spacing.
+rewrites input files with normalized indentation and spacing.
 With
 .BR \-p ", " \-\-preserve ,
 it reconstructs layout from parser positions while preserving comments.
@@ -18,8 +18,16 @@ it reconstructs layout from parser positions while preserving comments.
 .BR \-p ", " \-\-preserve
 Preserve original layout using source positions.
 .TP
-.B \-\-color
+.BR \-C ", " \-\-color
 Enable ANSI CSI colorized output.
+.TP
+.BR \-c ", " \-\-stdout
+Write formatted result to standard output.
+.TP
+.BR \-o ", " \-\-output " " \fIFILE\fR
+Write formatted result to
+.IR FILE .
+If multiple inputs are given, their formatted outputs are concatenated.
 .TP
 .BR \-v ", " \-\-verbose
 Increase logging verbosity (can be repeated).

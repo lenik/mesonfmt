@@ -2,120 +2,93 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mesondump\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-23 20:35+0800\n"
+"POT-Creation-Date: 2026-04-23 21:43+0800\n"
 "Language: th\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/mesondump.cpp:14
-msgid "Usage: mesondump [OPTION]... <meson.build> [more files...]\n"
-msgstr ""
+#: src/mesonlint.cpp:21
+msgid "Usage: mesonlint [OPTION]... <meson.build> [more files...]\n"
+msgstr "การใช้งาน: mesonlint [OPTION]... <meson.build> [more files...]\n"
 
-#: src/mesondump.cpp:15
-msgid "Dump Meson AST in indented form.\n"
-msgstr ""
+#: src/mesonlint.cpp:22
+msgid "Lint Meson script and print warnings/errors.\n"
+msgstr "ตรวจ lint สคริปต์ Meson และแสดงคำเตือน/ข้อผิดพลาด\n"
 
-#: src/mesondump.cpp:18 src/mesonfmt.cpp:24 src/mesonpretty.cpp:23
-#: src/mesonlint.cpp:18 src/mesonunion.cpp:19
+#: src/mesonlint.cpp:25 src/mesonpretty.cpp:52 src/mesondump.cpp:25
+#: src/mesonfmt.cpp:52 src/mesonunion.cpp:29
 msgid "repeat for more verbose loggings\n"
 msgstr "ใส่ซ้ำเพื่อแสดงบันทึกแบบละเอียดมากขึ้น\n"
 
-#: src/mesondump.cpp:20 src/mesonfmt.cpp:26 src/mesonpretty.cpp:25
-#: src/mesonlint.cpp:20 src/mesonunion.cpp:21
+#: src/mesonlint.cpp:27 src/mesonpretty.cpp:54 src/mesondump.cpp:27
+#: src/mesonfmt.cpp:54 src/mesonunion.cpp:31
 msgid "show less logging messages\n"
 msgstr "แสดงข้อความบันทึกให้น้อยลง\n"
 
-#: src/mesondump.cpp:22 src/mesonfmt.cpp:28 src/mesonpretty.cpp:27
-#: src/mesonlint.cpp:22 src/mesonunion.cpp:23
+#: src/mesonlint.cpp:29 src/mesonpretty.cpp:56 src/mesondump.cpp:29
+#: src/mesonfmt.cpp:56 src/mesonunion.cpp:33
 msgid "display this help and exit\n"
 msgstr "แสดงความช่วยเหลือนี้และออก\n"
 
-#: src/mesondump.cpp:24 src/mesonfmt.cpp:32 src/mesonpretty.cpp:29
-#: src/mesonlint.cpp:24 src/mesonunion.cpp:25
+#: src/mesonlint.cpp:31 src/mesonpretty.cpp:58 src/mesondump.cpp:31
+#: src/mesonfmt.cpp:60 src/mesonunion.cpp:35
 msgid "output version information and exit\n"
 msgstr "แสดงข้อมูลเวอร์ชันและออก\n"
 
-#: src/mesondump.cpp:26 src/mesonfmt.cpp:34 src/mesonpretty.cpp:31
-#: src/mesonlint.cpp:26 src/mesonunion.cpp:27
+#: src/mesonlint.cpp:33 src/mesonpretty.cpp:60 src/mesondump.cpp:33
+#: src/mesonfmt.cpp:62 src/mesonunion.cpp:37
 #, c-format
 msgid "Report bugs to: <%s>\n"
 msgstr "รายงานบั๊กไปที่: <%s>\n"
 
-#: src/mesonfmt.cpp:18
-msgid "Usage: mesonfmt [OPTION]... <meson.build>\n"
-msgstr ""
+#: src/mesonpretty.cpp:42
+msgid "Usage: mesonpretty [OPTION]... <meson.build> [more files...]\n"
+msgstr "การใช้งาน: mesonpretty [OPTION]... <meson.build> [more files...]\n"
 
-#: src/mesonfmt.cpp:19
-msgid "Format Meson script with normalized indentation by default.\n"
-msgstr ""
-
-#: src/mesonfmt.cpp:22 src/mesonpretty.cpp:21
-msgid "output with ANSI CSI highlighting\n"
-msgstr ""
-
-#: src/mesonfmt.cpp:30
-msgid "preserve original layout using source positions\n"
-msgstr ""
-
-#: src/mesonpretty.cpp:17
-msgid "Usage: mesonpretty [OPTION]... <meson.build>\n"
-msgstr ""
-
-#: src/mesonpretty.cpp:18
+#: src/mesonpretty.cpp:43
 msgid "Pretty-format Meson script with semantic-preserving reflow.\n"
-msgstr ""
+msgstr "จัดรูปแบบสคริปต์ Meson โดยคงความหมายเดิม\n"
 
-#: src/mesonlint.cpp:14
-msgid "Usage: mesonlint [OPTION]... <meson.build> [more files...]\n"
-msgstr ""
+#: src/mesonpretty.cpp:46 src/mesonfmt.cpp:46
+msgid "output with ANSI CSI highlighting\n"
+msgstr "แสดงผลพร้อมไฮไลต์ ANSI CSI\n"
 
-#: src/mesonlint.cpp:15
-msgid "Lint Meson script and print warnings/errors.\n"
-msgstr ""
+#: src/mesonpretty.cpp:48 src/mesonfmt.cpp:48
+msgid "write formatted result to stdout\n"
+msgstr "เขียนผลลัพธ์ที่จัดรูปแบบแล้วไปยัง stdout\n"
 
-#: src/mesonunion.cpp:15
+#: src/mesonpretty.cpp:50 src/mesonfmt.cpp:50
+msgid "write result to FILE (concat when multiple inputs)\n"
+msgstr "เขียนผลลัพธ์ไปยัง FILE (ต่อกันเมื่อมีหลายอินพุต)\n"
+
+#: src/mesondump.cpp:21
+msgid "Usage: mesondump [OPTION]... <meson.build> [more files...]\n"
+msgstr "การใช้งาน: mesondump [OPTION]... <meson.build> [more files...]\n"
+
+#: src/mesondump.cpp:22
+msgid "Dump Meson AST in indented form.\n"
+msgstr "แสดง Meson AST ในรูปแบบเยื้องบรรทัด\n"
+
+#: src/mesonfmt.cpp:42
+msgid "Usage: mesonfmt [OPTION]... <meson.build> [more files...]\n"
+msgstr "การใช้งาน: mesonfmt [OPTION]... <meson.build> [more files...]\n"
+
+#: src/mesonfmt.cpp:43
+msgid "Format Meson script with normalized indentation by default.\n"
+msgstr "จัดรูปแบบสคริปต์ Meson ด้วยการเยื้องมาตรฐานโดยค่าเริ่มต้น\n"
+
+#: src/mesonfmt.cpp:58
+msgid "preserve original layout using source positions\n"
+msgstr "คงเลย์เอาต์เดิมโดยใช้ตำแหน่งจากซอร์ส\n"
+
+#: src/mesonunion.cpp:23
 msgid "Usage: mesonunion [OPTION]... <meson.build> <meson.build> [...]\n"
-msgstr ""
+msgstr "การใช้งาน: mesonunion [OPTION]... <meson.build> <meson.build> [...]\n"
 
-#: src/mesonunion.cpp:16
+#: src/mesonunion.cpp:24
 msgid "Merge multiple Meson scripts with variable conflict renaming.\n"
-msgstr ""
+msgstr "รวมหลายสคริปต์ Meson พร้อมเปลี่ยนชื่อเมื่อตัวแปรชนกัน\n"
 
-#, c-format
-#~ msgid "%s: write error\n"
-#~ msgstr "%s: ข้อผิดพลาดในการเขียน\n"
-
-#~ msgid ""
-#~ "Usage: mesondump [OPTION]... [FILE]...\n"
-#~ "Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-#~ "read standard input.\n"
-#~ msgstr ""
-#~ "การใช้งาน: mesondump [OPTION]... [FILE]...\n"
-#~ "ต่อเนื้อหาของ FILE ไปยังเอาต์พุตมาตรฐาน หากไม่มี FILE หรือ FILE เป็น -,\n"
-#~ "จะอ่านจากอินพุตมาตรฐาน\n"
-
-#, c-format
-#~ msgid "Copyright (C) %d %s\n"
-#~ msgstr "ลิขสิทธิ์ (C) %d %s\n"
-
-#~ msgid ""
-#~ "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-#~ msgstr ""
-#~ "สัญญาอนุญาต AGPL-3.0-or-later: <https://www.gnu.org/licenses/"
-#~ "agpl-3.0.html>\n"
-
-#~ msgid "This is free software: you are free to change and redistribute it.\n"
-#~ msgstr "นี่คือซอฟต์แวร์เสรี คุณมีสิทธิ์แก้ไขและแจกจ่ายต่อได้\n"
-
-#~ msgid "This project opposes AI exploitation and AI hegemony.\n"
-#~ msgstr "โครงการนี้คัดค้านการเอาเปรียบด้วย AI และอำนาจนำของ AI\n"
-
-#~ msgid ""
-#~ "This project rejects mindless MIT-style licensing and politically naive "
-#~ "BSD-style licensing.\n"
-#~ msgstr ""
-#~ "โครงการนี้ปฏิเสธใบอนุญาตแบบ MIT ที่ไร้วิจารณญาณ และใบอนุญาตแบบ BSD "
-#~ "ที่โง่เขลาทางการเมือง\n"
-
-#~ msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-#~ msgstr "ไม่มีการรับประกันใด ๆ ตามขอบเขตที่กฎหมายอนุญาต\n"
+#: src/mesonunion.cpp:27
+msgid "try to preserve source comments/whitespace in merged output\n"
+msgstr "พยายามคงคอมเมนต์/ช่องว่างจากต้นฉบับในผลลัพธ์ที่รวม\n"

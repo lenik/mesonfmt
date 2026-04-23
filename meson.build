@@ -49,6 +49,7 @@ configure_file(
 
 bas_c_dep = dependency('bas-c', required: true)
 # bas_cpp_dep = dependency('bas-cpp', required: true)
+intl_dep = dependency('intl', required: true)
 
 # bas_c_static_dep = dependency('bas-c-static', required: true)
 # bas_cpp_static_dep = dependency('bas-cpp-static', required: true)
@@ -99,7 +100,7 @@ nowarn = cpp.get_supported_arguments(['-w', '/w'])
 bas_args = ['-DLOGGER_NAME=mesonfmt', '-DASSETS_NAME=mesonfmt']
 
 cpp_pch = 'src/cpp_pch.h'
-cpp_args = nowarn + bas_args
+cpp_args = [nowarn, bas_args, '-DTEXT_DOMAIN=mesonfmt']
 
 exe_inc = [
     include_directories('src'),
@@ -107,6 +108,7 @@ exe_inc = [
 
 exe_deps = [
     bas_c_dep,
+    intl_dep,
 ]
 
 subdir('po')

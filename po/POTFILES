@@ -1,5 +1,10 @@
+src/mesonlint.cpp
+src/meson/ast.cpp
+src/meson/parser.cpp
+src/meson/formatter.cpp
+src/meson/linter.cpp
+src/meson/union.cpp
+src/mesonpretty.cpp
 src/mesondump.cpp
 src/mesonfmt.cpp
-src/mesonpretty.cpp
-src/mesonlint.cpp
 src/mesonunion.cpp

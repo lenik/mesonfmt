@@ -24,20 +24,21 @@ mesondump [OPTION]... <meson.build> [more files...]
 ### `mesonfmt`
 
 ```bash
-mesonfmt [OPTION]... <meson.build>
+mesonfmt [OPTION]... <meson.build> [more files...]
 ```
 
-默认输出 pretty 格式化结果（规范缩进与空白）。  
+默认会直接回写输入文件（规范缩进与空白的 pretty 结果）。  
 使用 `-p` / `--preserve` 切换为保留模式：依据 AST+源码位置信息重建布局；
 注释会被保留并优先回填，不足部分再做空格插补。
 
 ### `mesonpretty`
 
 ```bash
-mesonpretty [OPTION]... <meson.build>
+mesonpretty [OPTION]... <meson.build> [more files...]
 ```
 
 进行 pretty 格式化（缩进和空白重排），保持语句顺序。
+默认会直接回写输入文件。
 
 ### `mesonlint`
 
@@ -67,8 +68,11 @@ mesonunion [OPTION]... <meson.build> <meson.build> [...]
 
 另外：
 
-- `mesonfmt`, `mesonpretty`：`--color`
+- `mesonfmt`, `mesonpretty`：`-C`, `--color`
+- `mesonfmt`, `mesonpretty`：`-c`, `--stdout`
+- `mesonfmt`, `mesonpretty`：`-o`, `--output FILE`（多输入时拼接）
 - `mesonfmt`：`-p`, `--preserve`
+- `mesonunion`：`-p`, `--preserve`
 
 ### 颜色输出
 

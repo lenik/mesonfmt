@@ -1,12 +1,20 @@
+#include "config.h"
+#include "tool_common.hpp"
+
 #include "meson/linter.hpp"
 #include "meson/parser.hpp"
-#include "tool_common.hpp"
-#include "config.h"
 
-#include <getopt.h>
 #include <cstdio>
 #include <iostream>
 #include <vector>
+
+#include <bas/locale/i18n.h>
+#include <bas/log/deflog.h>
+
+#include <getopt.h>
+#include <libintl.h>
+
+define_logger();
 
 enum { OPT_VERSION = 256 };
 
@@ -27,6 +35,8 @@ static void usage(FILE *out) {
 }
 
 int main(int argc, char **argv) {
+    init_i18n(LOCALEDIR);
+
     static const struct option long_opts[] = {
         {"verbose", no_argument, NULL, 'v'},
         {"quiet", no_argument, NULL, 'q'},
@@ -41,10 +51,10 @@ int main(int argc, char **argv) {
         }
         switch (c) {
         case 'v':
-            cli_log_more();
+            log_more();
             break;
         case 'q':
-            cli_log_less();
+            log_less();
             break;
         case 'h':
             usage(stdout);
@@ -72,7 +82,7 @@ int main(int argc, char **argv) {
 
     meson::Parser parser;
     int rc = 0;
-    cli_loginfo("mesonlint: verbose mode enabled");
+    loginfo("mesonlint: verbose mode enabled");
 
     for (const auto &path : paths) {
         std::string text;
